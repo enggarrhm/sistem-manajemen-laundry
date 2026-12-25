@@ -1,4 +1,4 @@
-# Retvelvet Laundry — Sistem Manajemen & Kasir Laundry
+# Sistem Manajement Laundry
 
 Aplikasi web kasir dan manajemen operasional laundry berbasis **Java Servlet**, **JSP**, dan **MySQL** (Maven Project) yang dibangun dengan arsitektur **MVC + DAO** serta menerapkan konsep **Object-Oriented Programming (OOP)** untuk Tugas Besar (Tubes) OOP.
 
