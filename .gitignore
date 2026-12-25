@@ -1,0 +1,10 @@
+build/
+dist/
+target/
+out/
+*.class
+*.war
+.idea/
+*.iml
+nbproject/private/
+.vscode/

@@ -1,0 +1,51 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+<aside class="app-sidebar d-flex flex-column flex-shrink-0 text-white" id="appSidebar">
+    <a href="dashboard" class="d-flex align-items-center gap-2 px-3 py-3 text-white text-decoration-none border-bottom border-secondary">
+        <span class="bg-primary rounded-3 p-2 d-inline-flex">
+            <i class="bi bi-basket-fill fs-4"></i>
+        </span>
+        <div>
+            <div class="fw-bold">RETVELVET LAUNDRY</div>
+            <small class="text-info">Kasir Panel</small>
+        </div>
+    </a>
+
+    <div class="px-3 pt-3 pb-1 sidebar-section">Menu Utama</div>
+    <ul class="nav nav-pills flex-column px-2 mb-2">
+        <li class="nav-item">
+            <a href="dashboard" class="nav-link ${activeMenu == 'dashboard' ? 'active' : ''}">
+                <i class="bi bi-house-door-fill me-2"></i> Dashboard
+            </a>
+        </li>
+    </ul>
+
+    <div class="px-3 pt-2 pb-1 sidebar-section">Operasional</div>
+    <ul class="nav nav-pills flex-column px-2 mb-2">
+        <li class="nav-item">
+            <a href="pelanggan" class="nav-link ${activeMenu == 'pelanggan' ? 'active' : ''}">
+                <i class="bi bi-people-fill me-2"></i> Data Pelanggan
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="pesanan" class="nav-link ${activeMenu == 'pesanan' ? 'active' : ''}">
+                <i class="bi bi-box-arrow-in-down me-2"></i> Transaksi Terima
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="pembayaran" class="nav-link ${activeMenu == 'pembayaran' ? 'active' : ''}">
+                <i class="bi bi-cash-coin me-2"></i> Pembayaran
+            </a>
+        </li>
+    </ul>
+
+    <div class="px-3 pt-2 pb-1 sidebar-section">Laporan</div>
+    <ul class="nav nav-pills flex-column px-2 mb-2">
+        <li class="nav-item">
+            <a href="laporan" class="nav-link ${activeMenu == 'laporan' ? 'active' : ''}">
+                <i class="bi bi-bar-chart-fill me-2"></i> Laporan Pendapatan
+            </a>
+        </li>
+    </ul>
+</aside>
