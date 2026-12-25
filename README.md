@@ -5,11 +5,11 @@ Aplikasi web kasir dan manajemen operasional laundry berbasis **Java Servlet**, 
 ## Anggota Kelompok & Pembagian Tugas
 | No | Nama | Bagian / Fitur |
 |----|------|----------------|
-| 1 | **Rimbhi** | Login / Logout & Dashboard |
-| 2 | **Bilqis** | Data Member (Data Pelanggan) |
-| 3 | **Geby** | Transaksi Terima (Input Pesanan & Cetak Nota) |
-| 4 | **Enggar** | Transaksi Ambil / Kasir (Pembayaran & Cetak Struk) |
-| 5 | **Rebeca** | Rekap Pendapatan (Laporan Keuangan & Export Excel) |
+| 1 | **Rimbhi Putri Aulia Azzahra** | Login / Logout & Dashboard |
+| 2 | **Bilqis Keyra Azahra** | Data Member (Data Pelanggan) |
+| 3 | **Cut Geubrina Dwi Maharani** | Transaksi Terima (Input Pesanan & Cetak Nota) |
+| 4 | **Enggar Tri Rahmadhani** | Transaksi Ambil / Kasir (Pembayaran & Cetak Struk) |
+| 5 | **Rebeca Grace Catlia Wahyudi** | Rekap Pendapatan (Laporan Keuangan & Export Excel) |
 
 ## Konsep OOP yang Diterapkan
 - **Encapsulation**: Atribut pada package `model` bersifat `private`/`protected` dengan akses melalui getter dan setter.
