@@ -7,21 +7,77 @@
 <head>
     <%@ include file="/WEB-INF/fragments/head.jspf" %>
     <title>Rekapitulasi Pendapatan</title>
+    <style>
+        .print-only {
+            display: none;
+        }
+
+        @media print {
+            .no-print,
+            .sidebar,
+            .topbar,
+            nav,
+            aside,
+            header {
+                display: none !important;
+            }
+
+            body,
+            .bg-light,
+            main {
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .card,
+            .shadow-sm {
+                box-shadow: none !important;
+                border: 1px solid #dee2e6 !important;
+            }
+
+            .print-only {
+                display: block !important;
+                margin-bottom: 16px;
+            }
+
+            .table-responsive {
+                overflow: visible !important;
+            }
+
+            a[href]:after {
+                content: none !important;
+            }
+        }
+    </style>
 </head>
 <body>
 <div class="d-flex min-vh-100 bg-light">
-    <%@ include file="/WEB-INF/fragments/sidebar.jspf" %>
+    <div class="no-print">
+        <%@ include file="/WEB-INF/fragments/sidebar.jspf" %>
+    </div>
 
     <div class="flex-grow-1 d-flex flex-column" style="min-width:0;">
-        <%@ include file="/WEB-INF/fragments/topbar.jspf" %>
+        <div class="no-print">
+            <%@ include file="/WEB-INF/fragments/topbar.jspf" %>
+        </div>
 
         <main class="p-4 flex-grow-1">
 
+            <div class="print-only">
+                <h4 class="fw-bold mb-1">Laporan Rekapitulasi Pendapatan Laundry</h4>
+                <div class="small text-muted">
+                    Periode: ${laporan.periode}
+                    <c:if test="${metode == 'tunai'}"> &middot; Tunai</c:if>
+                    <c:if test="${metode == 'nontunai'}"> &middot; Non Tunai</c:if>
+                </div>
+            </div>
+
             <c:if test="${not empty error}">
-                <div class="alert alert-danger">${error}</div>
+                <div class="alert alert-danger no-print">${error}</div>
             </c:if>
 
-            <div class="card border-0 shadow-sm mb-4">
+            <div class="card border-0 shadow-sm mb-4 no-print">
                 <div class="card-body">
                     <form method="get" action="laporan">
                         <div class="row g-3 align-items-end">
@@ -84,7 +140,7 @@
                                     Rp <fmt:formatNumber value="${totalTunai}" pattern="#,##0" />
                                 </div>
                             </div>
-                            <i class="bi bi-cash-stack fs-3 text-primary"></i>
+                            <i class="bi bi-cash-stack fs-3 text-primary no-print"></i>
                         </div>
                     </div>
                 </div>
@@ -97,7 +153,7 @@
                                     Rp <fmt:formatNumber value="${totalNonTunai}" pattern="#,##0" />
                                 </div>
                             </div>
-                            <i class="bi bi-credit-card fs-3 text-info"></i>
+                            <i class="bi bi-credit-card fs-3 text-info no-print"></i>
                         </div>
                     </div>
                 </div>
@@ -111,10 +167,15 @@
                             <c:if test="${metode == 'tunai'}"> &middot; Tunai</c:if>
                             <c:if test="${metode == 'nontunai'}"> &middot; Non Tunai</c:if>
                         </h5>
-                        <a href="laporan?mulai=${mulai}&akhir=${akhir}&metode=${metode}&export=xls"
-                           class="btn btn-sm btn-outline-success">
-                            <i class="bi bi-file-earmark-excel"></i> Export Excel
-                        </a>
+                        <div class="d-flex gap-2 no-print">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="window.print()">
+                                <i class="bi bi-printer"></i> Print Laporan
+                            </button>
+                            <a href="laporan?mulai=${mulai}&akhir=${akhir}&metode=${metode}&export=xls"
+                               class="btn btn-sm btn-outline-success">
+                                <i class="bi bi-file-earmark-excel"></i> Export Excel
+                            </a>
+                        </div>
                     </div>
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
